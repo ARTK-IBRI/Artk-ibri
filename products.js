@@ -40,7 +40,7 @@ const products = {
       icon: '🧥',
       title: '<span>هوديات</span> مطبوعة',
       title_en: 'Printed <span>Hoodies</span>',
-      subtitle: 'هوديات باللون الأبيض أو الأسود، بتصميمك وشعارك، والتصميم مشمول في السعر — اختر الطباعة على جهة أو جهتين',
+      subtitle: 'هوديات باللون الأبيض أو الأسود بطباعة فينيل، بتصميمك وشعارك ، والتصميم مشمول في السعر — اختر الطباعة على جهة أو جهتين',
       subtitle_en: 'Hoodies in white or black, with your design and logo, design included in the price — print on one or two sides',
       items: [
         { group: 'هودي', gname: 'هودي', gname_en: 'Hoodie', vlabel: 'جهة واحدة', vlabel_en: 'One side', name: 'هودي — جهة واحدة', name_en: 'Hoodie — One side', detail: 'أبيض وأسود — شامل التصميم', detail_en: 'White and black — design included', p: 7 },
@@ -95,7 +95,7 @@ const products = {
       icon: '👕',
       title: '<span>ملابس</span> مطبوعة',
       title_en: 'Printed <span>Clothing</span>',
-      subtitle: 'تيشيرتات بيضاء وسوداء بطباعة فينيل، والتصميم باختيارك وضمن السعر — الطلب من ٥ قطع وبمضاعفات ٥',
+      subtitle: 'تيشيرتات بيضاء او سوداء بطباعة فينيل، والتصميم باختيارك وضمن السعر — الطلب من ٥ قطع وبمضاعفات ٥',
       subtitle_en: 'White and black T-shirts with vinyl printing, design of your choice included — orders start at 5 pieces, in multiples of 5',
       minQty: 5,
       packSize: 5,
