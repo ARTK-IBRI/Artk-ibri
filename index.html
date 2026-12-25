@@ -1665,7 +1665,7 @@
         <div class="size-grid">${list.map(tile).join('')}</div>
       </div>`;
     return `
-      <div class="size-notes">${pack === 1 ? (en ? 'White & black • Design included' : 'أبيض وأسود • التصميم مشمول') : (en ? 'White & black • Design included • Orders in multiples of 5' : 'أبيض وأسود • التصميم مشمول • الطلب بمضاعفات ٥')}</div>
+      <div class="size-notes">${pack === 1 ? (en ? 'White & black' : 'أبيض وأسود') : (en ? 'White & black • Orders in multiples of 5' : 'أبيض وأسود • الطلب بمضاعفات ٥')}</div>
       <div class="size-count" id="size-count-${id}">${sizeCountText(id)}</div>
       <div class="side-pick">
         <div class="side-pick-label">${en ? 'Print' : 'الطباعة'}</div>
