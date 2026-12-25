@@ -1601,6 +1601,16 @@
   }
 
   const clothesSide = {};
+  const colorSel = {};
+  function colorLabel(id) {
+    const c = colorSel[id];
+    if (!c) return '';
+    return currentLang === 'en' ? (c === 'white' ? 'White' : 'Black') : (c === 'white' ? 'أبيض' : 'أسود');
+  }
+  function setColor(id, c) {
+    colorSel[id] = c;
+    document.getElementById('pricing-table').innerHTML = renderRows(id);
+  }
 
   function setSide(id, k) {
     clothesSide[id] = k;
@@ -1672,6 +1682,13 @@
         <div class="variant-toggle">
           <button type="button" class="vbtn${k === 0 ? ' active' : ''}" onclick="setSide('${id}', 0)">${sideLabel(0)}</button>
           <button type="button" class="vbtn${k === 1 ? ' active' : ''}" onclick="setSide('${id}', 1)">${sideLabel(1)}</button>
+        </div>
+      </div>
+      <div class="side-pick">
+        <div class="side-pick-label">${en ? 'Color' : 'اللون'}</div>
+        <div class="variant-toggle">
+          <button type="button" class="vbtn${colorSel[id] === 'white' ? ' active' : ''}" onclick="setColor('${id}', 'white')">${en ? 'White' : 'أبيض'}</button>
+          <button type="button" class="vbtn${colorSel[id] === 'black' ? ' active' : ''}" onclick="setColor('${id}', 'black')">${en ? 'Black' : 'أسود'}</button>
         </div>
       </div>
       ${section(en ? 'Adults — S to 3XL' : 'الكبار — S إلى 3XL', adults)}
@@ -1795,6 +1812,10 @@
     const totals = {};
     Object.values(cart).forEach(c => { totals[c.productId] = (totals[c.productId] || 0) + c.qty; });
     for (const pid in totals) {
+      if (products[pid] && products[pid].layout === 'sizes' && totals[pid] > 0 && !colorSel[pid]) {
+        showToast(currentLang === 'en' ? 'Please choose a color: white or black' : 'اختر اللون: أبيض أو أسود');
+        return false;
+      }
       const min = products[pid] && products[pid].minQty;
       const pack = products[pid] && products[pid].packSize;
       if (pack && totals[pid] > 0 && totals[pid] % pack !== 0) {
@@ -1840,7 +1861,7 @@
       const priceDisplay = currentLang === 'en' ? item.price_en : item.price;
       rows.push(`
         <div class="modal-order-row">
-          <div class="item-name">${name} <span class="item-qty">× ${c.qty}</span></div>
+          <div class="item-name">${name}${colorLabel(c.productId) ? ' — ' + colorLabel(c.productId) : ''} <span class="item-qty">× ${c.qty}</span></div>
           <div>${priceDisplay}</div>
         </div>
       `);
@@ -1985,7 +2006,7 @@
       const name = currentLang === 'en' ? item.name_en : item.name;
       const detail = currentLang === 'en' ? item.detail_en : item.detail;
       const priceDisplay = currentLang === 'en' ? item.price_en : item.price;
-      lines.push(`${i + 1}) ${cleanTitle} — ${name} × ${c.qty} — ${priceDisplay}`);
+      lines.push(`${i + 1}) ${cleanTitle} — ${name}${colorLabel(c.productId) ? ' — ' + colorLabel(c.productId) : ''} × ${c.qty} — ${priceDisplay}`);
     });
 
     lines.push('');
